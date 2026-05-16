@@ -1,0 +1,71 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+}
+
+/* شاشة الدخول */
+.login {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.login input {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+.login button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* المحتوى */
+.container {
+    display: none;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+.images img {
+    width: 180px;
+    margin: 10px;
+    border-radius: 15px;
+}
+
+.message {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    margin: 20px;
+    border-radius: 15px;
+    font-size: 18px;
+}
+
+/* ورود */
+.petal {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}

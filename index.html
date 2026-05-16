@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💖 Secret Birthday</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- شاشة الباسورد -->
+<div class="login" id="login">
+    <h2>🔐 ادخل كلمة السر</h2>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="checkPass()">دخول</button>
+</div>
+
+<!-- الموقع -->
+<div class="container" id="content">
+
+    <h1>🎉 Happy Birthday 🎉</h1>
+
+    <div class="images">
+        <img src="images/1.jpg">
+        <img src="images/2.jpg">
+        <img src="images/3.jpg">
+    </div>
+
+    <video controls>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="message">
+        <p id="text"></p>
+    </div>
+
+    <h3>🎤 صوتي ليكي</h3>
+    <audio id="voice" controls>
+        <source src="voice.mp3">
+    </audio>
+
+</div>
+
+<audio id="bg" loop>
+    <source src="music.mp3">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
