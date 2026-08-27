@@ -1,50 +1,69 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<title>💖 Secret Birthday</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sarah 💖</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- شاشة الباسورد -->
-<div class="login" id="login">
-    <h2>🔐 ادخل كلمة السر</h2>
-    <input type="password" id="pass" placeholder="Password">
-    <button onclick="checkPass()">دخول</button>
-</div>
-
-<!-- الموقع -->
-<div class="container" id="content">
-
-    <h1>🎉 Happy Birthday 🎉</h1>
-
-    <div class="images">
-        <img src="images/1.jpg">
-        <img src="images/2.jpg">
-        <img src="images/3.jpg">
+    <!-- شاشة الباسورد -->
+    <div class="password-screen" id="passwordScreen">
+        <h1>🎀 رسالة خاصة لـ سارة 🎀</h1>
+        <input type="password" id="passwordInput" placeholder="اكتبي الباسورد">
+        <button onclick="checkPassword()">دخول 💕</button>
     </div>
 
-    <video controls>
-        <source src="video.mp4" type="video/mp4">
-    </video>
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content" id="mainContent">
 
-    <div class="message">
-        <p id="text"></p>
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+
+        <div class="overlay"></div>
+
+        <div class="content">
+
+            <h1 class="title">Happy Birthday Sarah 💖</h1>
+
+            <p class="message">
+                كل سنة وانتي طيبة يا أحلى سارة في الدنيا 🎀💕<br>
+                وجودك في حياتي بيخلي كل حاجة ألطف وأجمل ✨<br>
+                ضحكتك وطريقتك ونظرة عيونك بالنسبة لي بالدنيا كلها 🌸<br>
+                أتمنى تفضلي دايمًا معايا ومبسوطة، وتحققي كل اللي نفسك فيه يا أغلى حد عندي ❤️
+            </p>
+
+            <!-- الصور -->
+            <div class="gallery">
+                <img src="photo1.jpg" class="photo">
+                <img src="photo2.jpg" class="photo">
+                <img src="photo3.jpg" class="photo">
+                <img src="photo4.jpg" class="photo">
+                <img src="photo5.jpg" class="photo">
+            </div>
+
+            <div class="love-box">
+                <h2>حاجات بحبها فيكي 💕</h2>
+                <p id="changingText">ضحكتك 🎀</p>
+            </div>
+
+        </div>
+
     </div>
 
-    <h3>🎤 صوتي ليكي</h3>
-    <audio id="voice" controls>
-        <source src="voice.mp3">
+    <!-- الأغنية -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="song.m4a" type="audio/mp4">
     </audio>
 
-</div>
+    <!-- الضحكة -->
+    <audio id="bgLaugh" loop>
+        <source src="laugh.mp3" type="audio/mp3">
+    </audio>
 
-<audio id="bg" loop>
-    <source src="music.mp3">
-</audio>
+    <script src="script.js"></script>
 
-<script src="script.js"></script>
 </body>
 </html>
