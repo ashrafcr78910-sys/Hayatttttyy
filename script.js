@@ -1,67 +1,77 @@
-function checkPass() {
-    let pass = document.getElementById("pass").value;
+const passwordScreen = document.getElementById("passwordScreen");
+const mainContent = document.getElementById("mainContent");
+const passwordInput = document.getElementById("passwordInput");
 
-    if (pass === "1952007") {
-        document.getElementById("login").style.display = "none";
-        document.getElementById("content").style.display = "block";
+/* الأصوات */
+const bgMusic = document.getElementById("bgMusic");
+const bgLaugh = document.getElementById("bgLaugh");
 
-        startSite();
+/* مستوى الصوت */
+bgMusic.volume = 0.10;
+bgLaugh.volume = 0.04;
+
+/* الباسورد الجديد */
+function checkPassword(){
+    if(passwordInput.value === "288"){
+        passwordScreen.style.display = "none";
+        mainContent.style.display = "block";
+
+        bgMusic.play();
+        bgLaugh.play();
+
+        launchConfetti();
     } else {
-        alert("❌ غلط");
+        alert("الباسورد غلط 😭");
     }
 }
 
-/* تشغيل الموقع */
-function startSite() {
+/* الكلام المتغير ورومانسية لسارة */
+const texts = [
+    "ضحكتك اللي بتنور دنيتي 🎀",
+    "طيبتك وقلبك الأبيض 💕",
+    "عيونك اللي بحبهم 👁️✨",
+    "هزارك وطريقتك الحلوة 😂",
+    "حنيتك وجودك جنمبي ❤️",
+    "إنك أجمل حاجة حصلتلي 🌸"
+];
 
-    // موسيقى
-    let bg = document.getElementById("bg");
-    bg.volume = 0.3;
-    bg.play();
+let index = 0;
 
-    // صوت
-    document.getElementById("voice").play();
+setInterval(() => {
+    index++;
+    if(index >= texts.length){
+        index = 0;
+    }
+    document.getElementById("changingText").innerText = texts[index];
+}, 2500);
 
-    // كتابة الرسالة
-    typeWriter();
+/* قلوب تسقط (Confetti) */
+function launchConfetti(){
+    for(let i = 0; i < 70; i++){
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "-20px";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        heart.style.zIndex = "9999";
+        heart.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
 
-    // ورود
-    setInterval(createPetal, 300);
-}
+        document.body.appendChild(heart);
 
-/* الرسالة */
-let text = `احلى هابي بيرث داي لأجمل وألطف بنوته في الدنيا كلها 💕
-
-كل سنة وانتي طيبة يا عيوني وكل سنة وانتي طيبة وكل سنة وانتي معايا وقريبين من بعض ❤️
-
-كل سنة وانتي روح قلبي وحياتي ولولو اللي بحبها جدًا 💖
-
-إنتي الطفلة اللي بخاف عليها والعاقلة اللي باخد رأيها في كل حاجة ❤️
-
-إنتي أكبر داعم ليا وأكتر حد يستاهل كل الحب والخير 💕
-
-ربنا يخليكي ليا ويحفظك من كل شر 🌸
-
-وبحبك جدًا أكتر من أي حاجة في الدنيا ❤️`;
-
-let i = 0;
-
-function typeWriter() {
-    if (i < text.length) {
-        document.getElementById("text").innerHTML += text.charAt(i);
-        i++;
-        setTimeout(typeWriter, 40);
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
     }
 }
 
-/* ورود */
-function createPetal() {
-    let petal = document.createElement("div");
-    petal.classList.add("petal");
-    petal.innerHTML = "💖";
-    petal.style.left = Math.random() * 100 + "vw";
-    petal.style.animationDuration = (2 + Math.random() * 3) + "s";
-    document.body.appendChild(petal);
-
-    setTimeout(() => petal.remove(), 5000);
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
+`;
+document.head.appendChild(style);
